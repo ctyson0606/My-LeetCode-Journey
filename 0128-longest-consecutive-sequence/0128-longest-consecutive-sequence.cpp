@@ -1,44 +1,44 @@
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        if(nums.size() == 0) return 0;
+        int n = nums.size();
+        if(n == 0) return 0;
+
+        int answer = 0;
         unordered_set<int> temp;
-        temp.reserve(nums.size());
-        unordered_set<int> record;
-        record.reserve(nums.size());
-        for(int i = 0;i < nums.size();i++){
+        for(int i = 0; i < n; i++){
             temp.insert(nums[i]);
         }
 
-        int count = 0;
-        int maxCount = 0;
-        int i = 0;
-        int num = nums[i]-1;
-        bool con = false;
-       
-        while(i < nums.size()){
-            if(temp.find(nums[i]-1) == temp.end() && !con && record.find(nums[i]) == record.end()){
-                record.insert(nums[i]);
-                con = true;
-                count++;
-                num = nums[i] + 1;
-            }
+        for(int i = 0; i < n; i++){
+            if(temp.find(nums[i]) == temp.end()) continue;
 
-            if(temp.find(num) != temp.end() && con){
-                num++;
-                count++;
-            }
-            else{
-                if(maxCount < count){
-                    maxCount = count;
-                }
-                count = 0;
-                con = false;
-                i++;
-            }
+            int temping = findMaxNum(temp, nums[i]);
+            if(temping > answer) answer = temping;
         }
 
-        return maxCount;
+        return answer;
+    }
 
+    int findMaxNum(unordered_set<int>& temp, int h){
+        int temping = 1;
+        temping += findMaxNum1(temp, h+1);
+        temping += findMaxNum2(temp, h-1);
+
+        return temping;
+    }
+
+    int findMaxNum1(unordered_set<int>& temp, int h){
+        if(temp.find(h) == temp.end()) return 0;
+
+        temp.erase(h);
+        return 1 + findMaxNum1(temp, h+1);
+    }
+
+    int findMaxNum2(unordered_set<int>& temp, int h){
+        if(temp.find(h) == temp.end()) return 0;
+
+        temp.erase(h);
+        return 1 + findMaxNum2(temp, h-1);
     }
 };
