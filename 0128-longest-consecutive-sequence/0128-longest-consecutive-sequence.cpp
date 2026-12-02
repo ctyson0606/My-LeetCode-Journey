@@ -22,6 +22,7 @@ public:
 
     int findMaxNum(unordered_set<int>& temp, int h){
         int temping = 1;
+        temp.erase(h);
         temping += findMaxNum1(temp, h+1);
         temping += findMaxNum2(temp, h-1);
 
